@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家里那台一直开着的机器 — 半山笔记</title>
+<meta name="description" content="一台旧机器跑着 WSL Ubuntu，做家里的服务器：连续在线 17.5 天，Samba、aria2、下载中心、Cockpit 各司其职，安静得像一个不用说话的邻居。">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .prose figure { margin: 26px 0 0; }
+  .prose figure img {
+    display: block; width: 100%; border-radius: 6px;
+    border: 1px solid var(--border);
+  }
+  .prose figcaption {
+    margin-top: 8px; text-align: center;
+    font-size: 13px; color: var(--muted-soft);
+  }
+</style>
+<link rel="canonical" href="https://xiiannwiki945.github.io/home-server.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="半山笔记">
+<meta property="og:title" content="家里那台一直开着的机器">
+<meta property="og:description" content="一台旧机器跑着 WSL Ubuntu，做家里的服务器：连续在线 17.5 天，Samba、aria2、下载中心、Cockpit 各司其职，安静得像一个不用说话的邻居。">
+<meta property="og:url" content="https://xiiannwiki945.github.io/home-server.html">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="半山笔记" href="feed.xml">
+<script>(function(){try{var t=localStorage.getItem("banshan-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="brand serif" href="index.html"><span class="brand-mark" aria-hidden="true"></span>半山笔记</a>
+    <nav class="nav" aria-label="主导航">
+      <a href="index.html" class="is-accent">文章</a>
+      <a href="tags.html">标签</a>
+      <a href="archive.html">归档</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="icon-btn" href="search.html" aria-label="搜索">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg>
+      </a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"></path></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="post-layout">
+    <article class="post">
+      <header class="post-header">
+        <h1 class="serif">家里那台一直开着的机器</h1>
+        <div class="meta-line">
+          <time datetime="2026-12-04">2026-12-04</time>
+          <span class="meta-sep">·</span>
+          <span>4 分钟</span>
+          <span class="meta-sep">·</span>
+          <a href="tags.html">#自托管</a>
+          <a href="tags.html">#家庭服务器</a>
+          <a href="tags.html">#WSL</a>
+          <a href="tags.html">#Linux</a>
+        </div>
+      </header>
+
+      <div class="prose">
+        <p>手机上的状态面板，是我最常看的一个页面。</p>
+
+        <figure><img src="media/20261204-home-server/status.jpg" alt="手机上的 i170 状态面板：在线 17.5 天，服务全绿" loading="lazy"><figcaption>手机上的状态面板：在线 17.5 天，一排绿灯</figcaption></figure>
+
+        <h2 id="panel">一排绿灯</h2>
+        <p>在线 17.5 天，负载 3.86 / 2.97 / 3.04，CPU 28%，内存 42%，温度 54°。系统盘 3/14G，数据盘 38/234G。下面是一排服务：下载中心、音乐、打印站、摄像头、Cockpit、Samba、aria2，每个后面都跟着一个绿灯，响应 0 到 1 毫秒。</p>
+        <p>这些数字没什么惊天动地的地方，但看着就让人安心——它还在，好好地跑着。</p>
+
+        <h2 id="machine">一台旧机器</h2>
+        <p>这是家里的那台"小服务器"。说穿了，是一台旧机器——Windows 10 上跑着 WSL，Ubuntu 24.04.2，i3-9300T，8G 内存，606 个软件包。硬件平平，甚至有些年头，但它已经连续开了半个月，没断过。</p>
+
+        <figure><img src="media/20261204-home-server/neofetch.jpg" alt="neofetch 显示：Windows 10 上的 WSL Ubuntu，i3-9300T，606 个软件包" loading="lazy"><figcaption>neofetch：Windows 10 上的 WSL Ubuntu，i3-9300T，606 个软件包</figcaption></figure>
+
+        <h2 id="quiet">安静地待着</h2>
+        <p>偶尔会打开 htop 看一眼。Tasks 6 个，一个 running，其余 sleeping；dockerd、docker-proxy、smbd、sshd 安静地待在列表里，CPU 占用几乎都是 0.0。负载数字看着吓人，落到四个核心上其实很闲——这台机器的日常，就是把该做的事都做完，然后继续等着。</p>
+
+        <figure><img src="media/20261204-home-server/htop.jpg" alt="htop 进程视图：dockerd、smbd、sshd 安静运行，CPU 占用接近 0" loading="lazy"><figcaption>htop 里一片安静，负载数字看着高，四个核心其实很闲</figcaption></figure>
+
+        <h2 id="fun">一点私心</h2>
+        <p>下载列表里躺着的几个文件暴露了它的另一面：NFS3HotPursuit.bin，601.5MB；Need For Speed – Porsche Unleashed，555MB。极品飞车。一台做着 Samba、aria2、下载中心这些正经活儿的机器，也悄悄装下了一些不太正经的快乐。</p>
+
+        <h2 id="enough">这样就挺好</h2>
+        <p>好的家庭服务器就该是这样：不用多强的性能，不用多炫的界面，开机、联网、在线。需要的时候，Samba 能传文件，aria2 能挂下载，Cockpit 能看状态；不需要的时候，它就待在角落里，绿灯亮着，像一个不用说话的邻居。</p>
+        <p>17.5 天，28% 的 CPU，54 度。挺好。</p>
+      </div>
+
+      <div class="post-foot">
+        <a href="index.html">← 返回文章列表</a>
+      </div>
+    </article>
+
+    <aside class="toc" aria-label="目录">
+      <h2 class="toc__title">目录</h2>
+      <a href="#panel">一排绿灯</a>
+      <a href="#machine">一台旧机器</a>
+      <a href="#quiet">安静地待着</a>
+      <a href="#fun">一点私心</a>
+      <a href="#enough">这样就挺好</a>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p>© 2026 半山笔记 · xiiannwiki945.github.io</p>
+    <div class="footer-links">
+      <a href="feed.xml">RSS</a>
+      <a href="https://github.com/xiiannwiki945" rel="noopener">GitHub</a>
+      <a href="search.html">搜索</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>
